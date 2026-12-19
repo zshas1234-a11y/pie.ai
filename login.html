@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login | pie.ai</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/auth.css">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="auth-body">
+
+  <main class="auth-container">
+
+    <a href="index.html" class="auth-brand">
+      <div class="brand-icon">π</div>
+      <span>pie<span>.ai</span></span>
+    </a>
+
+    <section class="auth-card">
+
+      <div class="auth-heading">
+        <div class="auth-logo">π</div>
+
+        <h1>Welcome back</h1>
+
+        <p>Sign in to continue to pie.ai</p>
+      </div>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="email">Email address</label>
+
+          <div class="form-input">
+            <i data-lucide="mail"></i>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+
+          <div class="password-label">
+            <label for="password">Password</label>
+
+            <a href="forgot-password.html">
+              Forgot password?
+            </a>
+          </div>
+
+          <div class="form-input">
+            <i data-lucide="lock"></i>
+
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              id="togglePassword"
+              class="password-toggle"
+              aria-label="Show password"
+            >
+              <i data-lucide="eye"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+        <p id="loginError" class="auth-message" role="alert"></p>
+
+        <button type="submit" class="auth-submit" id="loginSubmit">
+          Sign In
+          <i data-lucide="arrow-right"></i>
+        </button>
+
+      </form>
+
+      <div class="auth-divider">
+        <span>OR CONTINUE WITH</span>
+      </div>
+
+      <button type="button" class="google-btn" id="googleLogin">
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt=""
+        >
+        Continue with Google
+      </button>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="signup.html">Create account</a>
+      </p>
+
+    </section>
+
+    <p class="auth-footer">
+      By continuing, you agree to pie.ai's
+      <a href="terms.html">Terms</a> and
+      <a href="privacy.html">Privacy Policy</a>.
+    </p>
+
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    lucide.createIcons();
+
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("togglePassword");
+
+    toggle.addEventListener("click", () => {
+
+      const hidden = password.type === "password";
+
+      password.type = hidden ? "text" : "password";
+
+      toggle.innerHTML = hidden
+        ? '<i data-lucide="eye-off"></i>'
+        : '<i data-lucide="eye"></i>';
+
+      toggle.setAttribute(
+        "aria-label",
+        hidden ? "Hide password" : "Show password"
+      );
+
+      lucide.createIcons();
+
+    });
+  </script>
+
+</body>
+</html>
