@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090d">
+
+    <title>Create Account — pie.ai</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <a href="index.html" class="auth-logo">
+            <span class="auth-logo-icon">P</span>
+            <span class="auth-logo-name">pie.ai</span>
+        </a>
+
+        <section class="auth-card">
+
+            <div class="auth-heading">
+                <h1>Create your account</h1>
+                <p>Join pie.ai and start exploring artificial intelligence.</p>
+            </div>
+
+            <form class="auth-form" id="signupForm">
+
+                <div class="auth-error" id="signupError"></div>
+
+                <div class="auth-field">
+                    <label for="fullName">Full name</label>
+
+                    <div class="auth-input-wrap">
+                        <i data-lucide="user"></i>
+                        <input
+                            class="auth-input"
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="email">Email address</label>
+
+                    <div class="auth-input-wrap">
+                        <i data-lucide="mail"></i>
+                        <input
+                            class="auth-input"
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Password</label>
+
+                    <div class="auth-input-wrap">
+                        <i data-lucide="lock"></i>
+                        <input
+                            class="auth-input"
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="auth-toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="confirmPassword">Confirm password</label>
+
+                    <div class="auth-input-wrap">
+                        <i data-lucide="shield-check"></i>
+                        <input
+                            class="auth-input"
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Enter password again"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <label class="auth-remember">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <span>
+                        I agree to the
+                        <a href="terms.html" class="auth-link">Terms</a>
+                        and
+                        <a href="privacy.html" class="auth-link">Privacy Policy</a>.
+                    </span>
+                </label>
+
+                <button
+                    type="submit"
+                    class="auth-submit"
+                    id="signupSubmit"
+                >
+                    Create Account
+                    <i data-lucide="arrow-right" style="width:17px; vertical-align:middle;"></i>
+                </button>
+
+            </form>
+
+            <div class="auth-divider">OR</div>
+
+            <button type="button" class="auth-google" id="googleSignup">
+                <img
+                    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                    alt="Google"
+                >
+                Continue with Google
+            </button>
+
+            <div class="auth-bottom">
+                Already have an account?
+                <a href="login.html" class="auth-link">Sign in</a>
+            </div>
+
+        </section>
+
+        <footer class="auth-footer">
+            © 2026 pie.ai. All rights reserved.
+            <br>
+            <a href="index.html">Back to home</a>
+        </footer>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        const password = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", () => {
+            const visible = password.type === "password";
+
+            password.type = visible ? "text" : "password";
+
+            togglePassword.innerHTML = visible
+                ? '<i data-lucide="eye-off"></i>'
+                : '<i data-lucide="eye"></i>';
+
+            lucide.createIcons();
+        });
+
+        document.getElementById("signupForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const pass = password.value;
+            const confirm = document.getElementById("confirmPassword").value;
+            const error = document.getElementById("signupError");
+
+            error.classList.remove("show");
+            error.textContent = "";
+
+            if (pass.length < 8) {
+                error.textContent = "Password must be at least 8 characters.";
+                error.classList.add("show");
+                return;
+            }
+
+            if (pass !== confirm) {
+                error.textContent = "Passwords do not match.";
+                error.classList.add("show");
+                return;
+            }
+
+            error.textContent = "Signup connection is not configured yet.";
+            error.classList.add("show");
+        });
+    </script>
+
+</body>
+</html>
