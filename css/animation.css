@@ -1,0 +1,326 @@
+
+/* ==============================
+   PIE.AI ANIMATION SYSTEM
+============================== */
+
+/* LOADING SCREEN */
+
+#loadingScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #09090b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+#loadingScreen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* LOGO INTRO */
+
+.loading-logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  animation: logoIntro 1.1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.loading-logo h1 {
+  color: white;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.loading-logo h1 span {
+  color: #a78bfa;
+}
+
+/* LOGO CIRCLE */
+
+.logo-circle {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #9333ea, #2563eb);
+  box-shadow: 0 0 25px #8b5cf680;
+  animation: logoFloat 2.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.logo-circle::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(
+    transparent,
+    #ffffff55,
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: logoShine 2.5s linear infinite;
+}
+
+.logo-circle span {
+  position: relative;
+  color: white;
+  font-size: 38px;
+  font-weight: 800;
+}
+
+/* LOADING BAR */
+
+.loading-bar {
+  width: 170px;
+  height: 3px;
+  margin-top: 40px;
+  border-radius: 20px;
+  background: #27272a;
+  overflow: hidden;
+}
+
+.loading-bar div {
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9333ea, #3b82f6);
+  animation: loadingProgress 1.8s ease-in-out infinite;
+}
+
+#loadingScreen > p {
+  color: #777;
+  margin-top: 18px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  animation: fadeIn 1.5s ease both;
+}
+
+/* WELCOME LOGO */
+
+.welcome-logo-circle {
+  animation: welcomePulse 3s ease-in-out infinite;
+  position: relative;
+}
+
+.welcome-logo-circle::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid #a78bfa66;
+  border-radius: 27px;
+  animation: logoRing 2.5s ease-out infinite;
+}
+
+/* WELCOME SCREEN */
+
+.welcome-screen {
+  animation: welcomeEnter 0.8s ease both;
+}
+
+.welcome-screen h1 {
+  animation: fadeUp 0.9s ease both;
+}
+
+.welcome-screen > p {
+  animation: fadeUp 1.1s ease both;
+}
+
+.suggestions {
+  animation: fadeUp 1.3s ease both;
+}
+
+/* CHAT MESSAGE ANIMATION */
+
+.message {
+  animation: messageEnter 0.35s ease both;
+}
+
+.message-bubble {
+  animation: bubbleEnter 0.3s ease both;
+}
+
+/* TYPING INDICATOR */
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 4px;
+}
+
+.typing-indicator span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a78bfa;
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* BUTTON EFFECT */
+
+.send-btn,
+.new-chat-btn,
+.suggestion-card {
+  transition: transform 0.25s ease,
+              background 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.send-btn:active,
+.new-chat-btn:active {
+  transform: scale(0.94);
+}
+
+/* KEYFRAMES */
+
+@keyframes logoIntro {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.75);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+
+@keyframes logoShine {
+  from {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  to {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+@keyframes loadingProgress {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+@keyframes welcomePulse {
+  0%, 100% {
+    box-shadow: 0 0 20px #8b5cf655;
+  }
+  50% {
+    box-shadow: 0 0 45px #8b5cf699;
+  }
+}
+
+@keyframes logoRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes welcomeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes messageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bubbleEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
