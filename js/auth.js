@@ -4,38 +4,24 @@
    File: js/auth.js
 ========================================= */
 
-/*
-  Supabase authentication will be connected
-  in the next integration step.
-
-  Never store passwords or API keys in frontend code.
-*/
-
-const AUTH_CONFIG = {
-    loginPage: "login.html",
-    signupPage: "signup.html",
-    homePage: "index.html",
-    chatPage: "chat.html"
-};
+"use strict";
 
 const Auth = {
 
-    getClient() {
+    client() {
         return window.supabaseClient || null;
     },
 
-    showError(elementId, message) {
-        const element = document.getElementById(elementId);
-
+    showError(id, message) {
+        const element = document.getElementById(id);
         if (!element) return;
 
         element.textContent = message;
         element.classList.add("show");
     },
 
-    clearError(elementId) {
-        const element = document.getElementById(elementId);
-
+    clearError(id) {
+        const element = document.getElementById(id);
         if (!element) return;
 
         element.textContent = "";
@@ -43,10 +29,10 @@ const Auth = {
     },
 
     async signup(name, email, password) {
-        const client = this.getClient();
+        const client = this.client();
 
         if (!client) {
-            throw new Error("Authentication service is not connected yet.");
+            throw new Error("Supabase is not configured. Please try again later.");
         }
 
         const { data, error } = await client.auth.signUp({
@@ -55,7 +41,8 @@ const Auth = {
             options: {
                 data: {
                     full_name: name
-                }
+                },
+                emailRedirectTo: window.location.origin + "/login.html"
             }
         });
 
@@ -65,10 +52,10 @@ const Auth = {
     },
 
     async login(email, password) {
-        const client = this.getClient();
+        const client = this.client();
 
         if (!client) {
-            throw new Error("Authentication service is not connected yet.");
+            throw new Error("Supabase is not configured. Please try again later.");
         }
 
         const { data, error } = await client.auth.signInWithPassword({
@@ -82,10 +69,10 @@ const Auth = {
     },
 
     async googleLogin() {
-        const client = this.getClient();
+        const client = this.client();
 
         if (!client) {
-            throw new Error("Authentication service is not connected yet.");
+            throw new Error("Supabase is not configured.");
         }
 
         const { data, error } = await client.auth.signInWithOAuth({
@@ -101,21 +88,21 @@ const Auth = {
     },
 
     async logout() {
-        const client = this.getClient();
+        const client = this.client();
 
         if (!client) {
-            throw new Error("Authentication service is not connected.");
+            throw new Error("Authentication service is unavailable.");
         }
 
         const { error } = await client.auth.signOut();
 
         if (error) throw error;
 
-        window.location.href = AUTH_CONFIG.loginPage;
+        window.location.href = "login.html";
     },
 
     async getSession() {
-        const client = this.getClient();
+        const client = this.client();
 
         if (!client) return null;
 
@@ -130,7 +117,7 @@ const Auth = {
         const session = await this.getSession();
 
         if (!session) {
-            window.location.href = AUTH_CONFIG.loginPage;
+            window.location.replace("login.html");
             return null;
         }
 
@@ -141,7 +128,7 @@ const Auth = {
         const session = await this.getSession();
 
         if (session) {
-            window.location.href = AUTH_CONFIG.chatPage;
+            window.location.replace("chat.html");
         }
     }
 };
@@ -155,6 +142,8 @@ const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
 
+    Auth.redirectIfLoggedIn().catch(console.error);
+
     loginForm.addEventListener("submit", async (event) => {
 
         event.preventDefault();
@@ -163,34 +152,32 @@ if (loginForm) {
 
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
+        const button = document.getElementById("loginSubmit");
 
-        const submitButton = document.getElementById("loginSubmit");
+        if (!email || !password) {
+            Auth.showError("loginError", "Please enter your email and password.");
+            return;
+        }
 
         try {
-
-            submitButton.disabled = true;
-            submitButton.textContent = "Signing in...";
+            button.disabled = true;
+            button.textContent = "Signing in...";
 
             await Auth.login(email, password);
 
-            window.location.href = AUTH_CONFIG.chatPage;
+            window.location.replace("chat.html");
 
         } catch (error) {
-
             Auth.showError(
                 "loginError",
-                error.message || "Unable to sign in. Please try again."
+                error.message || "Login failed. Please try again."
             );
-
         } finally {
-
-            submitButton.disabled = false;
-            submitButton.textContent = "Sign In";
-
+            button.disabled = false;
+            button.textContent = "Sign In";
         }
 
     });
-
 }
 
 
@@ -202,6 +189,8 @@ const signupForm = document.getElementById("signupForm");
 
 if (signupForm) {
 
+    Auth.redirectIfLoggedIn().catch(console.error);
+
     signupForm.addEventListener("submit", async (event) => {
 
         event.preventDefault();
@@ -212,9 +201,14 @@ if (signupForm) {
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
         const confirmPassword = document.getElementById("confirmPassword").value;
-        const agreeTerms = document.getElementById("agreeTerms").checked;
+        const terms = document.getElementById("agreeTerms").checked;
 
-        const submitButton = document.getElementById("signupSubmit");
+        const button = document.getElementById("signupSubmit");
+
+        if (!name || !email || !password || !confirmPassword) {
+            Auth.showError("signupError", "Please fill in all fields.");
+            return;
+        }
 
         if (password.length < 8) {
             Auth.showError("signupError", "Password must be at least 8 characters.");
@@ -226,74 +220,73 @@ if (signupForm) {
             return;
         }
 
-        if (!agreeTerms) {
+        if (!terms) {
             Auth.showError("signupError", "Please accept the Terms and Privacy Policy.");
             return;
         }
 
         try {
-
-            submitButton.disabled = true;
-            submitButton.textContent = "Creating account...";
+            button.disabled = true;
+            button.textContent = "Creating account...";
 
             const result = await Auth.signup(name, email, password);
 
             if (!result.session) {
                 Auth.showError(
                     "signupError",
-                    "Account created. Please check your email to confirm your account."
+                    "Account created! Please check your email to confirm your account before signing in."
                 );
                 return;
             }
 
-            window.location.href = AUTH_CONFIG.chatPage;
+            window.location.replace("chat.html");
 
         } catch (error) {
-
             Auth.showError(
                 "signupError",
-                error.message || "Unable to create account. Please try again."
+                error.message || "Unable to create account."
             );
-
         } finally {
-
-            submitButton.disabled = false;
-            submitButton.textContent = "Create Account";
-
+            button.disabled = false;
+            button.textContent = "Create Account";
         }
 
     });
-
 }
 
 
 /* =========================================
-   GOOGLE LOGIN / SIGNUP
+   GOOGLE AUTHENTICATION
 ========================================= */
 
-const googleLoginButton = document.getElementById("googleLogin");
-const googleSignupButton = document.getElementById("googleSignup");
+const googleButtons = [
+    document.getElementById("googleLogin"),
+    document.getElementById("googleSignup")
+];
 
-[googleLoginButton, googleSignupButton].forEach((button) => {
+googleButtons.forEach((button) => {
 
     if (!button) return;
 
     button.addEventListener("click", async () => {
 
+        const errorId = document.getElementById("loginError")
+            ? "loginError"
+            : "signupError";
+
+        Auth.clearError(errorId);
+
         try {
+            button.disabled = true;
             await Auth.googleLogin();
 
         } catch (error) {
-
-            const errorId = document.getElementById("loginError")
-                ? "loginError"
-                : "signupError";
-
             Auth.showError(
                 errorId,
-                error.message || "Google authentication failed."
+                error.message || "Google login failed."
             );
 
+            button.disabled = false;
         }
 
     });
@@ -302,7 +295,7 @@ const googleSignupButton = document.getElementById("googleSignup");
 
 
 /* =========================================
-   EXPORT
+   GLOBAL ACCESS
 ========================================= */
 
 window.Auth = Auth;
