@@ -2,153 +2,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090d">
 
-  <title>Login | pie.ai</title>
+    <title>Sign In — pie.ai</title>
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/animation.css">
-  <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/auth.css">
 
-  <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<body class="auth-body">
+<body class="auth-page">
 
-  <main class="auth-container">
+    <main class="auth-container">
 
-    <a href="index.html" class="auth-brand">
-      <div class="brand-icon">π</div>
-      <span>pie<span>.ai</span></span>
-    </a>
+        <a href="index.html" class="auth-logo">
+            <span class="auth-logo-icon">P</span>
+            <span class="auth-logo-name">pie.ai</span>
+        </a>
 
-    <section class="auth-card">
+        <section class="auth-card">
 
-      <div class="auth-heading">
-        <div class="auth-logo">π</div>
+            <div class="auth-heading">
+                <h1>Welcome back</h1>
+                <p>Sign in to continue using pie.ai.</p>
+            </div>
 
-        <h1>Welcome back</h1>
+            <form class="auth-form" id="loginForm">
 
-        <p>Sign in to continue to pie.ai</p>
-      </div>
+                <div class="auth-error" id="loginError" role="alert"></div>
 
-      <form id="loginForm">
+                <div class="auth-field">
+                    <label for="email">Email address</label>
 
-        <div class="form-group">
-          <label for="email">Email address</label>
+                    <div class="auth-input-wrap">
+                        <i data-lucide="mail"></i>
+                        <input
+                            class="auth-input"
+                            type="email"
+                            id="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required>
+                    </div>
+                </div>
 
-          <div class="form-input">
-            <i data-lucide="mail"></i>
+                <div class="auth-field">
+                    <label for="password">Password</label>
 
-            <input
-              type="email"
-              id="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              required
-            >
-          </div>
-        </div>
+                    <div class="auth-input-wrap">
+                        <i data-lucide="lock"></i>
+                        <input
+                            class="auth-input"
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
 
-        <div class="form-group">
+                        <button
+                            type="button"
+                            class="auth-toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+                </div>
 
-          <div class="password-label">
-            <label for="password">Password</label>
+                <div class="auth-options">
+                    <label class="auth-remember">
+                        <input type="checkbox" id="rememberMe" checked>
+                        Remember me
+                    </label>
 
-            <a href="forgot-password.html">
-              Forgot password?
-            </a>
-          </div>
+                    <a href="forgot-password.html" class="auth-link">
+                        Forgot password?
+                    </a>
+                </div>
 
-          <div class="form-input">
-            <i data-lucide="lock"></i>
+                <button
+                    type="submit"
+                    class="auth-submit"
+                    id="loginSubmit">
+                    Sign In
+                </button>
 
-            <input
-              type="password"
-              id="password"
-              placeholder="Enter your password"
-              autocomplete="current-password"
-              required
-            >
+            </form>
 
-            <button
-              type="button"
-              id="togglePassword"
-              class="password-toggle"
-              aria-label="Show password"
-            >
-              <i data-lucide="eye"></i>
+            <div class="auth-divider">OR</div>
+
+            <button type="button" class="auth-google" id="googleLogin">
+                <img
+                    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                    alt="">
+                Continue with Google
             </button>
 
-          </div>
+            <div class="auth-bottom">
+                Don't have an account?
+                <a href="signup.html" class="auth-link">Create account</a>
+            </div>
 
-        </div>
+        </section>
 
-        <p id="loginError" class="auth-message" role="alert"></p>
+        <footer class="auth-footer">
+            © 2026 pie.ai. All rights reserved.
+            <br>
+            <a href="index.html">Back to home</a>
+        </footer>
 
-        <button type="submit" class="auth-submit" id="loginSubmit">
-          Sign In
-          <i data-lucide="arrow-right"></i>
-        </button>
+    </main>
 
-      </form>
+    <!-- Correct script loading order -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config/supabase.js"></script>
+    <script src="js/auth.js"></script>
 
-      <div class="auth-divider">
-        <span>OR CONTINUE WITH</span>
-      </div>
+    <script>
+        if (window.lucide) lucide.createIcons();
 
-      <button type="button" class="google-btn" id="googleLogin">
-        <img
-          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-          alt=""
-        >
-        Continue with Google
-      </button>
+        const passwordInput = document.getElementById("password");
+        const toggleButton = document.getElementById("togglePassword");
 
-      <p class="auth-switch">
-        Don't have an account?
-        <a href="signup.html">Create account</a>
-      </p>
+        toggleButton.addEventListener("click", () => {
+            const show = passwordInput.type === "password";
 
-    </section>
+            passwordInput.type = show ? "text" : "password";
 
-    <p class="auth-footer">
-      By continuing, you agree to pie.ai's
-      <a href="terms.html">Terms</a> and
-      <a href="privacy.html">Privacy Policy</a>.
-    </p>
+            toggleButton.setAttribute(
+                "aria-label",
+                show ? "Hide password" : "Show password"
+            );
 
-  </main>
+            toggleButton.innerHTML = show
+                ? '<i data-lucide="eye-off"></i>'
+                : '<i data-lucide="eye"></i>';
 
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="js/auth.js"></script>
-
-  <script>
-    lucide.createIcons();
-
-    const password = document.getElementById("password");
-    const toggle = document.getElementById("togglePassword");
-
-    toggle.addEventListener("click", () => {
-
-      const hidden = password.type === "password";
-
-      password.type = hidden ? "text" : "password";
-
-      toggle.innerHTML = hidden
-        ? '<i data-lucide="eye-off"></i>'
-        : '<i data-lucide="eye"></i>';
-
-      toggle.setAttribute(
-        "aria-label",
-        hidden ? "Hide password" : "Show password"
-      );
-
-      lucide.createIcons();
-
-    });
-  </script>
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
 
 </body>
 </html>
