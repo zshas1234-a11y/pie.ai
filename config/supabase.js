@@ -4,39 +4,41 @@
    File: config/supabase.js
 ========================================= */
 
+"use strict";
+
 (() => {
-    "use strict";
 
-    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+    const SUPABASE_URL =
+        "https://hzpabgynoghpldxmzeto.supabase.co";
 
-    if (
-        SUPABASE_URL === "YOUR_SUPABASE_PROJECT_URL" ||
-        SUPABASE_ANON_KEY === "YOUR_SUPABASE_PUBLISHABLE_KEY"
-    ) {
-        console.error("pie.ai: Supabase configuration is missing.");
-        return;
-    }
+    const SUPABASE_ANON_KEY =
+        "sb_publishable_v4S0TmqkdkvmJxWvcD5ajA_XdwTy2cE";
 
     if (!window.supabase || !window.supabase.createClient) {
-        console.error("pie.ai: Supabase library has not loaded.");
+        console.error("Supabase library not loaded.");
         return;
     }
 
-    const client = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY,
-        {
-            auth: {
-                autoRefreshToken: true,
-                persistSession: true,
-                detectSessionInUrl: true,
-                storage: window.localStorage
+    try {
+
+        window.supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_ANON_KEY,
+            {
+                auth: {
+                    autoRefreshToken: true,
+                    persistSession: true,
+                    detectSessionInUrl: true
+                }
             }
-        }
-    );
+        );
 
-    window.supabaseClient = client;
+        console.log("pie.ai: Supabase connected successfully.");
 
-    console.log("pie.ai: Supabase client initialized.");
+    } catch (error) {
+
+        console.error("Supabase initialization failed:", error.message);
+
+    }
+
 })();
